@@ -5,6 +5,18 @@ starts from upstream `exceljs@4.4.0`; see the
 [upstream changelog](https://github.com/exceljs/exceljs) for history
 before that point.
 
+## Unreleased
+
+### Fix
+
+- Bump `fast-csv` to ^5.0.9 to fix CVE-2026-154347
+  ([GHSA-5c2q-v5mr-xv2r](https://github.com/C2FO/fast-csv/security/advisories/GHSA-5c2q-v5mr-xv2r)):
+  `CSV.read()` re-parsed an incomplete row from its start on every chunk, so
+  an unclosed quoted field took quadratic time and unbounded memory.
+- `engines.node` is now `>=20`, the minimum `fast-csv` 5 declares.
+- The browser bundle lowers class fields, `?.`, `??` and `||=` before
+  browserify parses them, as `fast-csv` 5 ships that syntax.
+
 ## 5.1.1
 
 ### Fix

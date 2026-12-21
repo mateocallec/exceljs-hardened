@@ -21,7 +21,7 @@
   },
   "homepage": "https://github.com/mateocallec/exceljs-hardened#readme",
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "main": "./excel.js",
   "browser": "./dist/exceljs.min.js",
@@ -110,7 +110,7 @@
   "dependencies": {
     "archiver": "^8.0.0",
     "dayjs": "^1.8.34",
-    "fast-csv": "^4.3.1",
+    "fast-csv": "^5.0.9",
     "jszip": "^3.10.1",
     "readable-stream": "^3.6.0",
     "saxes": "^5.0.1",
@@ -119,6 +119,10 @@
   },
   "devDependencies": {
     "@babel/core": "^7.11.4",
+    "@babel/plugin-transform-class-properties": "^7.29.17",
+    "@babel/plugin-transform-logical-assignment-operators": "^7.29.17",
+    "@babel/plugin-transform-nullish-coalescing-operator": "^7.29.17",
+    "@babel/plugin-transform-optional-chaining": "^7.29.17",
     "@babel/preset-env": "^7.11.0",
     "@types/chai": "^4.2.12",
     "@types/mocha": "^8.0.3",
