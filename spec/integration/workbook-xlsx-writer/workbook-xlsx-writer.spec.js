@@ -566,6 +566,56 @@ describe('WorkbookWriter', () => {
       expect(Buffer.compare(imageData, image.buffer)).to.equal(0);
     });
 
+    it('rejects when an image file does not exist', async () => {
+      const wb = new ExcelJS.stream.xlsx.WorkbookWriter({filename: TEST_XLSX_FILE_NAME});
+      const ws = wb.addWorksheet('Hello');
+      const imageId = wb.addImage({
+        filename: `${__dirname}/../data/no-such-image.png`,
+        extension: 'png',
+      });
+      ws.addBackgroundImage(imageId);
+
+      let error;
+      try {
+        await wb.commit();
+      } catch (e) {
+        error = e;
+      }
+      expect(error).to.be.an('error');
+      expect(error.code).to.equal('ENOENT');
+    });
+
+    it('rejects an image file that is a symbolic link', async function() {
+      const link = './spec/out/image-link.png';
+      try {
+        fs.unlinkSync(link);
+      } catch (e) {
+        // not there yet
+      }
+      try {
+        fs.symlinkSync(fs.realpathSync(IMAGE_FILENAME), link);
+      } catch (e) {
+        // creating symbolic links needs a privilege on Windows
+        this.skip();
+      }
+
+      const wb = new ExcelJS.stream.xlsx.WorkbookWriter({filename: TEST_XLSX_FILE_NAME});
+      const ws = wb.addWorksheet('Hello');
+      const imageId = wb.addImage({filename: link, extension: 'png'});
+      ws.addBackgroundImage(imageId);
+
+      let error;
+      try {
+        await wb.commit();
+      } catch (e) {
+        error = e;
+      } finally {
+        fs.unlinkSync(link);
+      }
+      expect(error).to.be.an('error');
+      expect(error.message).to.include('not a regular file');
+    });
+
     it('with conditional formatting', async () => {
       const options = {
         filename: TEST_XLSX_FILE_NAME,
