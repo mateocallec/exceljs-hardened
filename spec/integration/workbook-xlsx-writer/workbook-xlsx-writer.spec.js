@@ -566,6 +566,26 @@ describe('WorkbookWriter', () => {
       expect(Buffer.compare(imageData, image.buffer)).to.equal(0);
     });
 
+    it('with background image from base64', async () => {
+      const imageData = await fsReadFileAsync(IMAGE_FILENAME);
+      const wb = new ExcelJS.stream.xlsx.WorkbookWriter({filename: TEST_XLSX_FILE_NAME});
+      const ws = wb.addWorksheet('Hello');
+
+      const imageId = wb.addImage({
+        base64: `data:image/png;base64,${imageData.toString('base64')}`,
+        extension: 'png',
+      });
+      ws.addBackgroundImage(imageId);
+
+      await wb.commit();
+
+      const wb2 = new ExcelJS.Workbook();
+      await wb2.xlsx.readFile(TEST_XLSX_FILE_NAME);
+      const ws2 = wb2.getWorksheet('Hello');
+      const image = wb2.getImage(ws2.getBackgroundImageId());
+      expect(Buffer.compare(imageData, image.buffer)).to.equal(0);
+    });
+
     it('rejects when an image file does not exist', async () => {
       const wb = new ExcelJS.stream.xlsx.WorkbookWriter({filename: TEST_XLSX_FILE_NAME});
       const ws = wb.addWorksheet('Hello');
