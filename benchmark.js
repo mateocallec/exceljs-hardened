@@ -52,7 +52,7 @@ const runs = 3;
     });
   } catch (err) {
     console.error(err);
-    process.exit(1); // eslint-disable-line no-process-exit
+    process.exit(1); // eslint-disable-line n/no-process-exit
   }
 })();
 

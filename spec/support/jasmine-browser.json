@@ -1,0 +1,13 @@
+{
+  "srcDir": ".",
+  "srcFiles": ["dist/exceljs.js"],
+  "specDir": "build/web",
+  "specFiles": ["exceljs.spec.js"],
+  "env": {
+    "stopSpecOnExpectationFailure": false,
+    "random": true
+  },
+  "browser": {
+    "name": "headlessChrome"
+  }
+}

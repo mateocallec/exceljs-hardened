@@ -22,7 +22,6 @@ module.exports = function(grunt) {
   grunt.loadNpmTasks('grunt-babel');
   grunt.loadNpmTasks('grunt-browserify');
   grunt.loadNpmTasks('grunt-terser');
-  grunt.loadNpmTasks('grunt-contrib-jasmine');
   grunt.loadNpmTasks('grunt-contrib-copy');
   grunt.loadNpmTasks('grunt-exorcise');
 
@@ -52,6 +51,15 @@ module.exports = function(grunt) {
               // enable babel transpile for node_modules
               global: true,
               presets: ['@babel/preset-env'],
+              // the browserify parser (acorn-node) stops at ES2019, and the
+              // browserslist targets keep newer syntax used by dependencies
+              // such as fast-csv 5, so lower that syntax before it is parsed
+              plugins: [
+                '@babel/plugin-transform-class-properties',
+                '@babel/plugin-transform-logical-assignment-operators',
+                '@babel/plugin-transform-nullish-coalescing-operator',
+                '@babel/plugin-transform-optional-chaining',
+              ],
               // core-js should not be transpiled
               // See https://github.com/zloirock/core-js/issues/514
               ignore: [/node_modules[\\/]core-js/],
@@ -137,19 +145,6 @@ module.exports = function(grunt) {
           {src: './build/lib/exceljs.nodejs.js', dest: './dist/es5/index.js'},
           {src: './LICENSE', dest: './dist/LICENSE'},
         ],
-      },
-    },
-
-    jasmine: {
-      options: {
-        version: '3.8.0',
-        noSandbox: true,
-      },
-      dev: {
-        src: ['./dist/exceljs.js'],
-        options: {
-          specs: './build/web/exceljs.spec.js',
-        },
       },
     },
   });
