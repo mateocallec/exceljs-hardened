@@ -1,4 +1,4 @@
-const {Readable} = require('stream');
+const http = require('http');
 const express = require('express');
 const testutils = require('../utils/index');
 
@@ -28,9 +28,11 @@ describe('Express', () => {
 
   it('downloads a workbook', async function() {
     this.timeout(5000);
-    const res = await fetch('http://127.0.0.1:3003/workbook');
+    const res = await new Promise((resolve, reject) => {
+      http.get('http://127.0.0.1:3003/workbook', resolve).on('error', reject);
+    });
     const wb2 = new Excel.Workbook();
-    await wb2.xlsx.read(Readable.fromWeb(res.body));
+    await wb2.xlsx.read(res);
     testutils.checkTestBook(wb2, 'xlsx');
   });
 });

@@ -91,6 +91,11 @@ module.exports = [
       'no-console': 'off',
     },
   },
+  {
+    files: ['**/*.mjs'],
+    languageOptions: {sourceType: 'module'},
+    rules: {'import-x/extensions': 'off'},
+  },
   prettier,
   {
     plugins: {'@stylistic': stylistic},

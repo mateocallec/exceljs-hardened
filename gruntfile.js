@@ -1,5 +1,23 @@
 'use strict';
 
+const path = require('path');
+const {PassThrough, Transform} = require('stream');
+
+const NODE_CRYPTO = path.join(__dirname, 'lib', 'utils', 'crypto.js');
+
+// in browser bundles, resolve lib/utils/crypto.js to crypto.browser.js
+function browserCrypto(file) {
+  if (file !== NODE_CRYPTO) return new PassThrough();
+  return new Transform({
+    transform(chunk, encoding, callback) {
+      callback();
+    },
+    flush(callback) {
+      callback(null, 'module.exports = require(\'./crypto.browser\');');
+    },
+  });
+}
+
 module.exports = function(grunt) {
   grunt.loadNpmTasks('grunt-babel');
   grunt.loadNpmTasks('grunt-browserify');
@@ -26,6 +44,7 @@ module.exports = function(grunt) {
     browserify: {
       options: {
         transform: [
+          browserCrypto,
           [
             'babelify',
             {
