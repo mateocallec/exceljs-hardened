@@ -69,7 +69,7 @@ describe('hardening regression: fixture golden master', () => {
   DATA_DIRS.forEach(d => {
     if (!fs.existsSync(d)) return;
     fs.readdirSync(d).filter(f => f.endsWith('.xlsx') && !SKIP.has(f)).sort()
-      .forEach(f => files.push(path.join(d, f)));
+      .forEach(f => files.push(`${d}/${f}`)); // same keys on every OS
   });
   const snapshot = fs.existsSync(SNAPSHOT) ? JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8')) : {};
   const update = !!process.env.UPDATE_SNAPSHOTS;

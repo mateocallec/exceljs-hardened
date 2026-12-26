@@ -18,6 +18,14 @@ before that point.
 - The deprecated `lodash.isequal` is no longer installed; it came from
   `fast-csv` 4.
 
+### Fixes
+
+- The streaming `WorkbookReader` could stop before the end of the archive when
+  writing its temporary files was slow (seen on Windows), skipping sheets or
+  failing with `Cannot read properties of undefined (reading 'sheets')`.
+- Stopping the iteration early, or hitting a malformed sheet, could raise an
+  uncaught `ENOENT` on a temporary file.
+
 ### Behaviour changes
 
 - `CSV.read()` now rejects a row that is still incomplete after 4 MiB. Raise
