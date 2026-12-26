@@ -2,23 +2,26 @@ name: Asset size
 
 on: [pull_request]
 
-# [exceljs-hardened] VULN-15: least privilege (the default token may be read/write on older repos)
+# [exceljs-hardened] VULN-15: least privilege, and no third-party action
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
-  compare:
+  size:
     timeout-minutes: 15
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4, same pin as tests.yml
+      - uses: actions/setup-node@5e21ff4d9bc1a8cf6de233a3057d20ec6b3fb69d # same pin as tests.yml
         with:
-          fetch-depth: 0
-      - uses: chrysanthos/simple-asset-size-reporter@3c86a594c400b40a4ebe6418da605a5d2755ef52 # 1.0.2
-        with:
-          repo-token: "${{ secrets.GITHUB_TOKEN }}"
-          files: '["dist/*.js"]'
-          with-same: "false"
-          build-assets: "npm run install-build"
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+      - name: Report bundle sizes
+        run: |
+          echo '| File | Bytes | Gzipped |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| --- | ---: | ---: |' >> "$GITHUB_STEP_SUMMARY"
+          for f in dist/*.js; do
+            echo "| $f | $(wc -c < "$f") | $(gzip -9 -c "$f" | wc -c) |" >> "$GITHUB_STEP_SUMMARY"
+          done
