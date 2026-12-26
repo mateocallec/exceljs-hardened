@@ -622,6 +622,24 @@ describe('hardening regression: crafted files (audit 2026-10-14)', () => {
       expect(await iterate(await manySheets({}))).to.equal(20);
       await settle();
     });
+
+    it('still reads every sheet when temp files are slow to write', async function() {
+      this.timeout(8000);
+      const buffer = await manySheets({});
+      const {createWriteStream} = fs;
+      fs.createWriteStream = (...args) => {
+        const stream = createWriteStream(...args);
+        const emit = stream.emit.bind(stream);
+        stream.emit = (event, ...rest) =>
+          event === 'finish' ? !!setTimeout(() => emit(event, ...rest), 20) : emit(event, ...rest);
+        return stream;
+      };
+      try {
+        expect(await iterate(buffer)).to.equal(20);
+      } finally {
+        fs.createWriteStream = createWriteStream;
+      }
+    });
   });
 
   describe('VULN-24: table totals row formula', () => {

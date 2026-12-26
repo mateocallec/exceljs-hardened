@@ -5,6 +5,51 @@ starts from upstream `exceljs@4.4.0`; see the
 [upstream changelog](https://github.com/exceljs/exceljs) for history
 before that point.
 
+## 5.2.0
+
+### Security
+
+- Bump `fast-csv` to ^5.0.9 to fix CVE-2026-154347
+  ([GHSA-5c2q-v5mr-xv2r](https://github.com/C2FO/fast-csv/security/advisories/GHSA-5c2q-v5mr-xv2r)):
+  `CSV.read()` re-parsed an incomplete row from its start on every chunk, so
+  an unclosed quoted field took quadratic time and unbounded memory.
+- Replace `archiver` with `zip-stream` in the streaming workbook writer, which
+  removes the vulnerable `minimatch` from the production dependencies.
+- The deprecated `lodash.isequal` is no longer installed; it came from
+  `fast-csv` 4.
+
+### Fixes
+
+- The streaming `WorkbookReader` could stop before the end of the archive when
+  writing its temporary files was slow (seen on Windows), skipping sheets or
+  failing with `Cannot read properties of undefined (reading 'sheets')`.
+- Stopping the iteration early, or hitting a malformed sheet, could raise an
+  uncaught `ENOENT` on a temporary file.
+
+### Behaviour changes
+
+- `CSV.read()` now rejects a row that is still incomplete after 4 MiB. Raise
+  the limit with `parserOptions.maxBufferedBytes` if you need longer rows.
+- The streaming workbook writer now rejects `commit()` when an image file is
+  missing or is a symbolic link. It used to leave the image out silently.
+- `package.json` now has an `exports` field.
+
+### Feature
+
+- ES module entry points: named imports such as
+  `import {Workbook} from 'exceljs-hardened'` now work.
+
+### Fix
+
+- `engines.node` is now `^20.19.0 || >=22.12.0`. Releases 5.0.1 to 5.1.1
+  declared `>=18` but did not load on older versions than these, because
+  `archiver` 8 is an ES module.
+- The browser bundles no longer contain a direct `eval`.
+- The streaming workbook writer now writes base64 images as binary; they were
+  written as text and showed up broken.
+- The browser bundle lowers class fields, `?.`, `??` and `||=` before
+  browserify parses them, as `fast-csv` 5 ships that syntax.
+
 ## 5.1.1
 
 ### Fix

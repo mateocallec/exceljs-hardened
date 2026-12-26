@@ -1,5 +1,5 @@
 /* eslint-disable no-console, no-unused-vars */
-const ExcelJS = require('./lib/exceljs.nodejs.js');
+const ExcelJS = require('./lib/exceljs.nodejs');
 
 const runs = 3;
 
@@ -52,7 +52,7 @@ const runs = 3;
     });
   } catch (err) {
     console.error(err);
-    process.exit(1); // eslint-disable-line no-process-exit
+    process.exit(1); // eslint-disable-line n/no-process-exit
   }
 })();
 

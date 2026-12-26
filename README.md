@@ -26,6 +26,17 @@ responsibly disclosed to, or fixed by, the original project. Rather than let use
 npm install exceljs-hardened
 ```
 
+Requires Node.js `^20.19.0 || >=22.12.0`. Both `require` and `import` work:
+
+```js
+import {Workbook} from 'exceljs-hardened';
+```
+
+`CSV.read()` rejects a row that is still incomplete after 4 MiB; raise the
+limit with `parserOptions.maxBufferedBytes` if your files need longer rows.
+See the [changelog](https://github.com/mateocallec/exceljs-hardened/blob/master/CHANGELOG.md)
+for the other behaviour changes.
+
 The API is otherwise unchanged from upstream `exceljs@4.4.0` — this is a
 drop-in replacement:
 

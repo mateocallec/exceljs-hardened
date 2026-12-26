@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-const exists = path => new Promise(resolve => fs.exists(path, resolve));
+const exists = async path => fs.existsSync(path);
 
 describe('ExcelJS', () => {
   describe('dist folder', () => {
