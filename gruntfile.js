@@ -33,6 +33,15 @@ module.exports = function(grunt) {
               // enable babel transpile for node_modules
               global: true,
               presets: ['@babel/preset-env'],
+              // the browserify parser (acorn-node) stops at ES2019, and the
+              // browserslist targets keep newer syntax used by dependencies
+              // such as fast-csv 5, so lower that syntax before it is parsed
+              plugins: [
+                '@babel/plugin-transform-class-properties',
+                '@babel/plugin-transform-logical-assignment-operators',
+                '@babel/plugin-transform-nullish-coalescing-operator',
+                '@babel/plugin-transform-optional-chaining',
+              ],
               // core-js should not be transpiled
               // See https://github.com/zloirock/core-js/issues/514
               ignore: [/node_modules[\\/]core-js/],
