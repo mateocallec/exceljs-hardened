@@ -25,6 +25,8 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - name: Pack and install the package
         run: |
+          # npm 10 runs "prepare" (husky) on pack despite --ignore-scripts
+          npm pkg delete scripts.prepare
           npm pack --ignore-scripts
           mkdir "$RUNNER_TEMP/consumer"
           cp exceljs-hardened-*.tgz "$RUNNER_TEMP/consumer/"

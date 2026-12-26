@@ -96,6 +96,16 @@ module.exports = [
     languageOptions: {sourceType: 'module'},
     rules: {'import-x/extensions': 'off'},
   },
+  {
+    // these import from dist/, which only exists after a build
+    files: ['excel.browser.mjs', 'spec/utils/verquire.js'],
+    rules: {
+      'import-x/extensions': 'off',
+      'import-x/no-unresolved': 'off',
+      'n/no-missing-import': 'off',
+      'n/no-missing-require': 'off',
+    },
+  },
   prettier,
   {
     plugins: {'@stylistic': stylistic},

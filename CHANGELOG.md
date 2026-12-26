@@ -15,6 +15,8 @@ before that point.
   an unclosed quoted field took quadratic time and unbounded memory.
 - Replace `archiver` with `zip-stream` in the streaming workbook writer, which
   removes the vulnerable `minimatch` from the production dependencies.
+- The deprecated `lodash.isequal` is no longer installed; it came from
+  `fast-csv` 4.
 
 ### Behaviour changes
 
