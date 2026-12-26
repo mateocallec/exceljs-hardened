@@ -1,6 +1,6 @@
 {
   "name": "exceljs-hardened",
-  "version": "5.1.1",
+  "version": "5.2.0",
   "description": "Unofficial security-hardened fork of exceljs, patching known unpatched vulnerabilities in the upstream (unmaintained) project. Not affiliated with the original exceljs maintainers.",
   "private": false,
   "license": "MIT",
@@ -26,10 +26,38 @@
   "main": "./excel.js",
   "browser": "./dist/exceljs.min.js",
   "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "browser": {
+        "import": "./excel.browser.mjs",
+        "default": "./dist/exceljs.min.js"
+      },
+      "import": "./excel.mjs",
+      "default": "./excel.js"
+    },
+    "./dist/es5": "./dist/es5/index.js",
+    "./LICENSE": "./LICENSE",
+    "./package": "./package.json",
+    "./lib/doc/data/theme1": "./lib/doc/data/theme1.json",
+    "./dist/LICENSE": "./dist/LICENSE",
+    "./*.js": "./*.js",
+    "./*.mjs": "./*.mjs",
+    "./*.json": "./*.json",
+    "./*.ts": "./*.ts",
+    "./*.map": "./*.map",
+    "./*.md": "./*.md",
+    "./*.xml": "./*.xml",
+    "./lib/xlsx/.rels": "./lib/xlsx/.rels",
+    "./*.rels": "./*.rels",
+    "./*": "./*.js"
+  },
   "files": [
     "dist",
     "lib",
     "excel.js",
+    "excel.mjs",
+    "excel.browser.mjs",
     "LICENSE",
     "README.md",
     "README_zh.md",
@@ -109,9 +137,11 @@
   ],
   "dependencies": {
     "archiver": "^8.0.0",
+    "create-hash": "^1.2.0",
     "dayjs": "^1.8.34",
     "fast-csv": "^4.3.1",
     "jszip": "^3.10.1",
+    "randombytes": "^2.1.0",
     "readable-stream": "^3.6.0",
     "saxes": "^5.0.1",
     "tmp": "^0.2.0",

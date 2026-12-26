@@ -1,4 +1,5 @@
 'use strict';
+
 // Refuses to publish unless the working tree is clean and HEAD is tagged
 // v<package.json version>, so that npm's `gitHead` and the tag always
 // identify the exact published source.
@@ -23,7 +24,8 @@ if (tagged && tagged !== git('rev-parse HEAD')) {
 }
 
 if (errors.length) {
-  console.error(`Release check failed:\n - ${errors.join('\n - ')}`);
-  process.exit(1);
+  process.stderr.write(`Release check failed:\n - ${errors.join('\n - ')}\n`);
+  process.exitCode = 1;
+} else {
+  process.stdout.write(`Release check OK: ${tag} @ ${git('rev-parse --short HEAD')}\n`);
 }
-console.log(`Release check OK: ${tag} @ ${git('rev-parse --short HEAD')}`);

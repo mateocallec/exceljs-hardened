@@ -1560,6 +1560,8 @@ export interface FastCsvParserOptionsArgs {
 	rtrim: boolean;
 	encoding: string;
 	maxRows: number;
+	/** Max bytes held for an incomplete row (fast-csv default: 4 MiB). */
+	maxBufferedBytes: number;
 	skipLines: number;
 	skipRows: number;
 }

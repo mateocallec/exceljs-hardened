@@ -5,6 +5,17 @@ starts from upstream `exceljs@4.4.0`; see the
 [upstream changelog](https://github.com/exceljs/exceljs) for history
 before that point.
 
+## 5.2.0
+
+### Feature
+
+- ES module entry points: named imports such as
+  `import {Workbook} from 'exceljs-hardened'` now work.
+
+### Fix
+
+- The browser bundles no longer contain a direct `eval`.
+
 ## 5.1.1
 
 ### Fix

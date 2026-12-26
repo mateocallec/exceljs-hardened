@@ -1,0 +1,38 @@
+name: Minimum Node versions
+
+# The development tools need a newer Node.js than the library does. This job installs the
+# packed package on the oldest versions of "engines" and only checks that it loads.
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ '**' ]
+
+jobs:
+  load:
+    timeout-minutes: 10
+    name: Load on Node v${{ matrix.node-version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20.19.0, 22.12.0]
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 #latest v4. TODO upgrade
+      - uses: actions/setup-node@5e21ff4d9bc1a8cf6de233a3057d20ec6b3fb69d #latest  v3. TODO upgrade
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Pack and install the package
+        run: |
+          npm pack --ignore-scripts
+          mkdir "$RUNNER_TEMP/consumer"
+          cp exceljs-hardened-*.tgz "$RUNNER_TEMP/consumer/"
+          cd "$RUNNER_TEMP/consumer"
+          npm install --no-audit --no-fund ./exceljs-hardened-*.tgz
+      - name: Load with require
+        working-directory: ${{ runner.temp }}/consumer
+        run: node -e "require('exceljs-hardened')"
+      - name: Load with import
+        working-directory: ${{ runner.temp }}/consumer
+        run: node --input-type=module -e "import {Workbook} from 'exceljs-hardened'; new Workbook()"
